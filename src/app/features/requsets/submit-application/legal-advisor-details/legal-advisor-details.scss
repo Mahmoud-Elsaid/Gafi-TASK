@@ -1,0 +1,18 @@
+
+
+
+.form
+{
+  border: 1px solid #ccc;
+}
+
+.formRow
+{
+  display: flex;
+  gap: 20px;
+}
+
+.formRow .form-group
+{
+  width: 50%;
+}

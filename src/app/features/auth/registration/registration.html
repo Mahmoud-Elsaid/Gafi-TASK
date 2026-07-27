@@ -1,0 +1,95 @@
+<div class="wrap my-5">
+
+
+  <div class="card w-50 mx-auto shadow-lg p-5 my-5">
+
+    <h2>Create an account</h2>
+    <p class="sub">Fill in your details to get started</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="submit()">
+
+      <!-- NAME -->
+      <div class=" my-3 ">
+        <label>Full name</label>
+
+        <input type="text" formControlName="name" placeholder="Ahmed Ali" class=" form-control w-75 p-2 ">
+
+        <small class="text-danger" *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.errors">
+          <span *ngIf="registerForm.get('name')?.errors?.['required']">Name is required</span>
+          <span *ngIf="registerForm.get('name')?.errors?.['minlength']">Min 3 characters</span>
+          <span *ngIf="registerForm.get('name')?.errors?.['maxlength']">Max 20 characters</span>
+        </small>
+      </div>
+
+      <!-- PHONE -->
+      <div class=" my-3 ">
+        <label>Phone</label>
+        <i class="ti ti-phone icon"></i>
+
+        <input type="tel" formControlName="phone" placeholder="+20 10 0000 0000" class=" form-control w-75 p-2 ">
+
+        <small class="text-danger" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors">
+          <span *ngIf="registerForm.get('phone')?.errors?.['required']">Phone is required</span>
+          <span *ngIf="registerForm.get('phone')?.errors?.['pattern']">Invalid Egyptian phone number</span>
+        </small>
+      </div>
+
+      <!-- EMAIL -->
+      <div class=" my-3 ">
+        <label>Email address</label>
+        <i class="ti ti-mail icon"></i>
+
+        <input type="email" formControlName="email" placeholder="ahmed@example.com" class=" form-control w-75 p-2 ">
+
+        <small class="text-danger" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors">
+          <span *ngIf="registerForm.get('email')?.errors?.['required']">Email is required</span>
+          <span *ngIf="registerForm.get('email')?.errors?.['email']">Invalid email</span>
+        </small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class=" my-3 ">
+        <label>Password</label>
+        <i class="ti ti-lock icon"></i>
+
+        <input type="password" formControlName="password" placeholder="••••••••" class=" form-control w-75 p-2 ">
+
+        <small class="text-danger" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors">
+          <span *ngIf="registerForm.get('password')?.errors?.['required']">Password is required</span>
+          <span *ngIf="registerForm.get('password')?.errors?.['pattern']">
+            Must start with uppercase + 6–11 chars
+          </span>
+        </small>
+      </div>
+
+      <!-- CONFIRM PASSWORD -->
+      <div class=" my-3 ">
+        <label>Confirm</label>
+        <i class="ti ti-shield-check icon"></i>
+
+        <input type="password" formControlName="rePassword" placeholder="••••••••" class=" form-control w-75 p-2 ">
+
+        <small class="text-danger" *ngIf="registerForm.get('rePassword')?.touched">
+          <span *ngIf="registerForm.get('rePassword')?.errors?.['required']">
+            Confirmation is required
+          </span>
+        </small>
+
+        <small class="text-danger" *ngIf="registerForm.errors?.['mismatch'] && registerForm.get('rePassword')?.touched">
+          Passwords do not match
+        </small>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" class="btn btn-success py-2 px-4 my-3" [disabled]="registerForm.invalid">
+        <i class="ti ti-arrow-right"></i>
+        Create account
+      </button>
+
+      <div class="my-3 w-75 ms-auto  text-center">
+        <p> have an Account? <a routerLink="/auth/login">Login</a></p>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="stepper my-5">
+
+    @for(step of steps; track step.id){
+
+        <div class="step  text-light px-4 py-2 rounded-3 d-flex  align-items-center justify-content-center"
+            [routerLink]="step.route"
+            routerLinkActive="active"
+            >
+            <span>
+                {{step.title}}
+            </span>
+        </div>
+    }
+
+</div>
+
+<div class="step-content">
+    <router-outlet></router-outlet>
+</div>
+
+
+<div class="submit text-center my-5">
+  <button (click)="submit()" class=" btn btn-success">  ارسال الطلب  </button>
+</div>

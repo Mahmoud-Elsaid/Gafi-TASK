@@ -1,0 +1,74 @@
+
+
+
+<div class="form p-5 rounded-3 position-relative">
+
+  <span class=" shadow-lg p-3 position-absolute top-0  translate-middle-y z-3 bg-light text-success"> <h2> بيانات مراقب الحسابات </h2>  </span>
+  <form [formGroup]="auditorForm" (ngSubmit)="submitAuditorDetails()">
+    <div class="formRow ">
+      <div class="form-group my-3">
+      <label for="name">  الاسم  </label>
+      <input type="text" id="name" formControlName="name" class="form-control mt-1  ">
+    </div>
+
+    <div class="form-group my-3">
+      <label for="address">  العنوان  </label>
+      <input type="text" id="address" formControlName="address" class="form-control mt-1">
+    </div>
+
+    </div>
+
+    <div class="formRow ">
+      <div class="form-group my-3">
+        <label for="registrationNumber">   رقم القيد بسجل المحاسبين والمراقبين   </label>
+        <input type="text" id="registrationNumber" formControlName="registryNumber" class="form-control mt-1">
+      </div>
+
+      <div class="form-group my-3">
+        <label for="phone">  تليفون  </label>
+        <input type="tel" id="phone" formControlName="phone" class="form-control mt-1">
+      </div>
+    </div>
+
+    <div class="formRow ">
+      <div class="form-group my-3">
+        <label>شهادة مراقب الحسابات</label>
+        <input
+          type="file"
+          class="form-control"
+          accept=".pdf"
+          (change)="onFileSelected($event)"
+        >
+
+        <small class="text-success" *ngIf="selectedFile">
+          {{ selectedFile.name }}
+        </small>
+      </div>
+      <div class="form-group my-3">
+        <label for="documentType">نوع المستند</label>
+
+        <select
+          id="documentType"
+          formControlName="documentType"
+          class="form-select mt-1">
+
+          <option value="" disabled>  اختر نوع المستند    </option>
+
+          <option
+            *ngFor="let item of documentTypes"
+            [value]="item.value">
+            {{ item.label }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+
+
+
+
+
+
+    <button type="submit" class="btn btn-success">Submit</button>
+  </form>
+</div>

@@ -1,0 +1,49 @@
+<div class="wrap my-5">
+  <div class="card w-50 mx-auto shadow-lg p-5 my-5">
+
+
+    <h2>Login to your account</h2>
+    <p class="sub">Fill in your details to access your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+      <!-- EMAIL -->
+      <div  class=" my-3 ">
+        <label>Email</label>
+        <i class="ti ti-mail icon"></i>
+
+        <input type="text" formControlName="username" placeholder="ahmed@example.com" class=" form-control w-75 p-2 ">
+
+        <small class="text-danger" *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.errors">
+          <span *ngIf="loginForm.get('username')?.errors?.['required']">Email is required</span>
+        </small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div  class=" my-3 ">
+        <label>Password</label>
+        <i class="ti ti-lock icon"></i>
+
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="••••••••" class=" form-control w-75 p-2 ">
+          <i class="fa-solid"
+          [class.fa-eye]="!showPassword"
+          [class.fa-eye-slash]="showPassword"
+          (click)="changePasswordFiledType()"></i>
+
+        <small class="text-danger" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors">
+          <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+
+        </small>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" class="btn btn-success py-2 px-4 my-3" [disabled]="loginForm.invalid">
+        Login
+      </button>
+      <div class="my-3 w-75 ms-auto  text-center">
+        <p>Don't have an Account? <a routerLink="/auth/register">Register</a></p>
+      </div>
+    </form>
+
+  </div>
+</div>

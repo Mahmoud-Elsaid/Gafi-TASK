@@ -1,0 +1,74 @@
+
+
+
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand  mx-5" routerLink="">Exclusive</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse " id="navbarSupportedContent">
+      <ul class="navbar-nav w-750 mb-2 mb-lg-0 ms-5">
+
+        <li class="nav-item mx-4">
+          <a class="nav-link " aria-current="page" routerLink="home" routerLinkActive="active">Home</a>
+        </li>
+        <li class="nav-item mx-4">
+          <a class="nav-link" [routerLink]="['/products']" routerLinkActive="active">Products</a>
+        </li>
+
+
+        <li class="nav-item mx-4">
+          <a class="nav-link" routerLink="/categories" routerLinkActive="active">Categories</a>
+        </li>
+
+        <li class="nav-item mx-4">
+          <a class="nav-link" routerLink="/brands" routerLinkActive="active">Brands</a>
+        </li>
+
+      </ul>
+
+
+      <ul class="navbar-nav ms-auto  mb-2 mb-lg-0 ">
+
+        <ul class="me-3 d-flex justify-content-center align-items-center list-unstyled">
+            <li class="mx-2 nav-link">
+              <a routerLink="https://www.linkedin.com/in/your-profile"target="_blank"rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+            </li>
+            <li class="mx-2 nav-link">
+              <a routerLink="https://github.com/your-username" target="_blank" rel="noopener noreferrer"> <i class="fa-brands fa-github"></i></a>
+            </li>
+            <li class="mx-2 nav-link">
+              <a routerLink="mailto:you@example.com"><i class="fa-solid fa-envelope"></i></a>
+            </li>
+            <li class="mx-2 nav-link">
+              <a routerLink="https://www.facebook.com/your-profile" target="_blank" rel="noopener noreferrer"> <i class="fa-brands fa-facebook"></i></a>
+            </li>
+            <li class="mx-2 nav-link">
+              <a routerLink="https://wa.me/201234567890" target="_blank" rel="noopener noreferrer"> <i class="fa-brands fa-whatsapp"></i></a>
+            </li>
+        </ul>
+
+        @if(isAuthenticated$ | async) {
+          <li class="nav-item mx-2">
+            <button
+  type="button"
+  class="btn nav-link border-0 bg-transparent"
+  (click)="logout()">
+  Logout
+</button>
+          </li>
+        }
+        @else {
+            <li class="nav-item mx-2">
+              <a class="nav-link" routerLink="/auth/login" routerLinkActive="active">login</a>
+            </li>
+            <li class="nav-item mx-2">
+              <a class="nav-link" routerLink="/auth/register" routerLinkActive="active">register</a>
+            </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
