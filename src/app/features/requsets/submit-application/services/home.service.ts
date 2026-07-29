@@ -1,6 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { Environment } from '../../../../../Environment/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { ApiService } from '../../../../core/services/api.service';
 
 interface CreateRequestResponse {
   data: {
@@ -14,8 +13,7 @@ interface CreateRequestResponse {
 })
 export class HomeService {
 
-  http = inject(HttpClient);
-  api = Environment.baseurl;
+  private api = inject(ApiService);
 
   createRequest() {
 
@@ -31,14 +29,11 @@ export class HomeService {
 
   console.log('TOKEN:', token);
 
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`
-  });
 
-  return this.http.post<CreateRequestResponse>(
-    `${this.api}/gafi-cpcr/establishment/create`,
+
+  return this.api.post<CreateRequestResponse>(
+    '/gafi-cpcr/establishment/create',
     payload,
-    { headers }
   );
 }
 }

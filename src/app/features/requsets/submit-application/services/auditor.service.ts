@@ -1,39 +1,23 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Environment } from '../../../../../Environment/environment';
+import { ApiService } from '../../../../core/services/api.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuditorService {
 
-  http = inject(HttpClient);
-  api = Environment.baseurl;
-
-
-  private getHeaders() {
-    const token = localStorage.getItem('token');
-    return new HttpHeaders({
-      Authorization: `Bearer ${token}`
-    });
-  }
+  private api = inject(ApiService);
 
   getAuditorDraft(requestId: number) {
-    return this.http.get<any>(
-      `${this.api}/gafi-cpcr/establishment/${requestId}/section/AUDITOR_DATA`,
-      {
-        headers: this.getHeaders()
-      }
+    return this.api.get<any>(
+      `/gafi-cpcr/establishment/${requestId}/section/AUDITOR_DATA`,
     );
   }
 
   saveAuditorData(requestId: number, body: any) {
-    return this.http.put<any>(
-      `${this.api}/gafi-cpcr/establishment/${requestId}/auditor-data`,
+    return this.api.put<any>(
+      `/gafi-cpcr/establishment/${requestId}/auditor-data`,
       body,
-      {
-        headers: this.getHeaders()
-      }
     );
   }
 

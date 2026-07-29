@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuditorDetails } from './auditor-details/auditor-details';
 import { LegalAdvisorDetails } from './legal-advisor-details/legal-advisor-details';
 import { SubmitApplication } from './submit-application/submit-application';
+import { saveChangesGuard } from '../../../core/guards/saveChanges.guard';
 
 const routes: Routes = [
   {
@@ -17,10 +18,13 @@ const routes: Routes = [
       },
       {
         path: 'auditorDetails',
-        component: AuditorDetails
+        canDeactivate:[saveChangesGuard],
+        component: AuditorDetails,
+
       },
       {
         path: 'legal-advisor',
+        canDeactivate:[saveChangesGuard],
         component: LegalAdvisorDetails
       }
     ]

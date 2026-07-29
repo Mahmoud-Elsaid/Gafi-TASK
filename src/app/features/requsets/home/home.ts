@@ -16,27 +16,27 @@ export class Home {
   router = inject(Router);
 
   createApplication() {
-  this.homeService.createRequest().subscribe({
-    next: (res) => {
+    this.homeService.createRequest().subscribe({
+      next: (res) => {
 
-      const requestId = res?.data?.id;
+        const requestId = res?.data?.id;
 
-      if (!requestId) {
-        console.error('No requestId returned');
-        return;
+        if (!requestId) {
+          console.error('No requestId returned');
+          return;
+        }
+
+        sessionStorage.setItem(
+          'requestId',
+          requestId.toString()
+        );
+
+        this.router.navigate(['/requests/submit']);
+      },
+      error: (err) => {
+        console.error(err);
       }
-
-      sessionStorage.setItem(
-        'requestId',
-        requestId.toString()
-      );
-
-      this.router.navigate(['/requests/submit']);
-    },
-    error: (err) => {
-      console.error(err);
-    }
-  });
+    });
 }
 
 }

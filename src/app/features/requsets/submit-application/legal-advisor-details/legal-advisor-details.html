@@ -9,18 +9,22 @@
       <div class="form-group my-3">
       <label for="name">  الاسم  </label>
       <input required type="text" id="name" formControlName="name" class="form-control mt-1  ">
+      <small class="text-danger" *ngIf="legalAdvisorForm.get('name')?.touched && legalAdvisorForm.get('name')?.errors">
+          <span *ngIf="legalAdvisorForm.get('name')?.errors?.['required']">   يجب ادخال الاسم     </span>
+        </small>
     </div>
 
     <div class="form-group my-3">
       <label for="address">  العنوان كما هو مدون بوثيقة إثبات الشخصية  </label>
       <input type="text" id="address" formControlName="address" class="form-control mt-1">
+      <small class="text-danger" *ngIf="legalAdvisorForm.get('address')?.touched && legalAdvisorForm.get('address')?.errors">
+          <span *ngIf="legalAdvisorForm.get('address')?.errors?.['required']">   يجب ادخال  العنوان كما هو مدون بوثيقة إثبات الشخصية     </span>
+        </small>
     </div>
 
     </div>
 
     <div class="formRow ">
-
-
       <div class="form-group my-3">
         <label>   صورة كارنية نقابة المحامين ساري   </label>
         <input
@@ -29,15 +33,30 @@
           accept=".pdf"
           (change)="onFileSelected($event)"
         >
-
         <small class="text-success" *ngIf="selectedFile">
           {{ selectedFile.name }}
+        </small>
+        <small class="text-danger" *ngIf="legalAdvisorForm.get('identityDocumentUrl')?.touched && legalAdvisorForm.get('identityDocumentUrl')?.errors">
+          <span *ngIf="legalAdvisorForm.get('identityDocumentUrl')?.errors?.['required']">   يجب ادخال رقم التليفون    </span>
         </small>
       </div>
 
       <div class="form-group my-3">
         <label for="documentType">  النوع   </label>
-        <input type="text" id="documentType" formControlName="gender" class="form-control mt-1">
+        <select
+          id="gender"
+          formControlName="gender"
+          class="form-select mt-1">
+            <option value="" disabled>  النوع    </option>
+            <option
+              *ngFor="let item of genderTypes"
+              [value]="item.value">
+              {{ item.label }}
+            </option>
+        </select>
+        <small class="text-danger" *ngIf="legalAdvisorForm.get('gender')?.touched && legalAdvisorForm.get('gender')?.errors">
+          <span *ngIf="legalAdvisorForm.get('gender')?.errors?.['required']">   يجب اختيار النوع      </span>
+        </small>
       </div>
 
     </div>
@@ -58,8 +77,12 @@
             {{ item.nameAr }}
           </option>
         </select>
+        <small class="text-danger" *ngIf="legalAdvisorForm.get('lawyerDegreeId')?.touched && legalAdvisorForm.get('lawyerDegreeId')?.errors">
+          <span *ngIf="legalAdvisorForm.get('lawyerDegreeId')?.errors?.['required']">   يجب اختيار نوع المستند      </span>
+        </small>
       </div>
     </div>
+
 
 
 

@@ -2,3 +2,30 @@
 
 <h2>  مساحه العمل  </h2>
 
+<div  class=" w-75  m-auto py-2">
+<table class=" mx-auto table rounded rounded-3">
+  <thead class=" text-center bg-success text-light rounded-3 ">
+    <th class="p-4"> التسلسل  </th>
+    <th class="p-4"> نوع الخدمه   </th>
+    <th class="p-4"> التاريخ  </th>
+    <th class="p-4"> اسم المنشأه  </th>
+    <th class="p-4"> الاجراءات   </th>
+  </thead>
+  <tbody>
+  @for (application of applications; track application.id; let idx = $index) {
+    <tr class="text-center pointer" (click)="onRowClick(application.id)">
+
+      <td>{{ idx + 1 }}</td>
+      <td>{{ application?.establishmentType?.nameAr  }}</td>
+      <td>{{ application?.createdDate | date:'dd/MM/yyyy' }}</td>
+      <td>{{ application?.companyData?.nameAr }}</td>
+      <td>
+        <button  class=" btn btn-outline-danger rounded-5 py-2 px-4">  حذف  </button>
+      </td>
+    </tr>
+  }
+</tbody>
+</table>
+
+
+</div>

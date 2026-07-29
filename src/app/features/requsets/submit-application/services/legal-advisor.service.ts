@@ -1,51 +1,53 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Environment } from '../../../../../Environment/environment';
+import { ApiService } from '../../../../core/services/api.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LegalAdvisorService {
 
-
-
-  http = inject(HttpClient);
-  api = Environment.baseurl;
-
-  private getHeaders() {
-    const token = localStorage.getItem('token');
-    return new HttpHeaders({
-      Authorization: `Bearer ${token}`
-    });
-  }
+  private api = inject(ApiService);
 
   getLegalAdvisorDraft(requestId: number) {
-    return this.http.get<any>(
-      `${this.api}/gafi-cpcr/establishment/${requestId}/section/LEGAL_ADVISOR_DATA`,
-      {
-        headers: this.getHeaders()
-      }
+    return this.api.get<any>(
+      `/gafi-cpcr/establishment/${requestId}/section/LEGAL_ADVISOR_DATA`,
+
     );
   }
 
   saveLegalAdvisorData(requestId: number, body: any) {
-    return this.http.put<any>(
-      `${this.api}/gafi-cpcr/establishment/${requestId}/legal-advisor`,
+    return this.api.put<any>(
+      `/gafi-cpcr/establishment/${requestId}/legal-advisor`,
       body,
-      {
-        headers: this.getHeaders()
-      }
+
     );
   }
 
   getLayerIdentity(type:string){
-    return this.http.get<any>(
-      `${this.api}/gafi-cpcr/lookup`+`?setType=${type}`
+    return this.api.get<any>(
+      `/gafi-cpcr/lookup?setType=${type}`
       ,
-      {
-        headers: this.getHeaders()
-      }
+
     )
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }

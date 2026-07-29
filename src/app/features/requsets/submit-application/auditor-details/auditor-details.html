@@ -9,11 +9,17 @@
       <div class="form-group my-3">
       <label for="name">  الاسم  </label>
       <input type="text" id="name" formControlName="name" class="form-control mt-1  ">
+      <small class="text-danger" *ngIf="auditorForm.get('name')?.touched && auditorForm.get('name')?.errors">
+          <span *ngIf="auditorForm.get('name')?.errors?.['required']">  يجب ادخال الاسم </span>
+      </small>
     </div>
 
     <div class="form-group my-3">
       <label for="address">  العنوان  </label>
       <input type="text" id="address" formControlName="address" class="form-control mt-1">
+      <small class="text-danger" *ngIf="auditorForm.get('address')?.touched && auditorForm.get('address')?.errors">
+          <span *ngIf="auditorForm.get('address')?.errors?.['required']"> يجب ادخل العنوان   </span>
+      </small>
     </div>
 
     </div>
@@ -22,11 +28,17 @@
       <div class="form-group my-3">
         <label for="registrationNumber">   رقم القيد بسجل المحاسبين والمراقبين   </label>
         <input type="text" id="registrationNumber" formControlName="registryNumber" class="form-control mt-1">
+        <small class="text-danger" *ngIf="auditorForm.get('registryNumber')?.touched && auditorForm.get('registryNumber')?.errors">
+          <span *ngIf="auditorForm.get('registryNumber')?.errors?.['required']">   يجب ادخال رقم القيد بسجل المحاسبين والمراقبين    </span>
+        </small>
       </div>
 
       <div class="form-group my-3">
         <label for="phone">  تليفون  </label>
         <input type="tel" id="phone" formControlName="phone" class="form-control mt-1">
+        <small class="text-danger" *ngIf="auditorForm.get('phone')?.touched && auditorForm.get('phone')?.errors">
+          <span *ngIf="auditorForm.get('phone')?.errors?.['required']">   يجب ادخال رقم التليفون    </span>
+        </small>
       </div>
     </div>
 
@@ -39,27 +51,30 @@
           accept=".pdf"
           (change)="onFileSelected($event)"
         >
-
         <small class="text-success" *ngIf="selectedFile">
           {{ selectedFile.name }}
+        </small>
+        <small class="text-danger" *ngIf="auditorForm.get('certificateUrl')?.touched && auditorForm.get('certificateUrl')?.errors">
+          <span *ngIf="auditorForm.get('certificateUrl')?.errors?.['required']">   يجب ادخال شهادة مراقب الحسابات     </span>
         </small>
       </div>
       <div class="form-group my-3">
         <label for="documentType">نوع المستند</label>
-
         <select
           id="documentType"
           formControlName="documentType"
           class="form-select mt-1">
 
           <option value="" disabled>  اختر نوع المستند    </option>
-
           <option
             *ngFor="let item of documentTypes"
             [value]="item.value">
             {{ item.label }}
           </option>
         </select>
+        <small class="text-danger" *ngIf="auditorForm.get('documentType')?.touched && auditorForm.get('documentType')?.errors">
+          <span *ngIf="auditorForm.get('documentType')?.errors?.['required']">   يجب  اختيار نوع المستند      </span>
+        </small>
       </div>
     </div>
 
